@@ -8,6 +8,7 @@ using Resturant_Labb1.Services.IServices;
 
 namespace Resturant_Labb1.Controllers
 {
+    [Authorize(Roles ="SuperAdmin")]
     [Route("api/[controller]")]
     [ApiController]
     //[Authorize("SuperAdmin")]
@@ -19,7 +20,6 @@ namespace Resturant_Labb1.Controllers
         {
             _itemService = itemService;
         }
-
         [HttpGet]
         public async Task<ActionResult<List<MenuItemDTO>>> GetAllMenuItemsAsync()
         {
