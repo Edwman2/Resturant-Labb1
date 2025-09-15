@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Resturant_Labb1.DTOs.RequestDTOs;
 using Resturant_Labb1.DTOs.ResponseDTOs;
@@ -9,6 +10,7 @@ namespace Resturant_Labb1.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    //[Authorize("SuperAdmin")]
     public class MenuController : ControllerBase
     {
         private readonly IMenuItemService _itemService;
